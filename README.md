@@ -1,0 +1,5 @@
+# PhishGuard
+Windows VS Code terminal: `py -3.11 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -r requirements.txt`, then `.venv\Scripts\python.exe -m streamlit run app.py`. Open http://localhost:8501. The homepage is a standalone URL checker and does not require model training. The separate `train.py` script and model artifacts remain available for backend experiments; training requires internet to fetch UCI data. Results and models are generated locally, not bundled. Only load trusted joblib files.
+Dataset: Mohammad, R. & McCluskey, L. (2012). Phishing Websites. UCI, CC BY 4.0. https://doi.org/10.24432/C51W2X. Target -1 phishing, +1 legitimate. Exact duplicates removed as in original notebook; identical features with different labels can still cross the split. Historical benchmark, not a live URL scanner. Original notebook included for reference, not execution; its labels are reversed and its final URL cell is invalid Python.
+
+The homepage checks for common URL warning signs without opening the site. Its risk score is a heuristic, not a model probability or proof that a site is safe; the trained classifier requires encoded website features.
